@@ -1,0 +1,60 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'DonSanx — Diseño, marketing y desarrollo web',
+  description = 'Diseño marcas, campañas y experiencias web que se ven bien, funcionan rápido y ayudan a vender.',
+  canonical = Astro.url.pathname,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonical, Astro.site ?? Astro.url.origin);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'DonSanx',
+  url: 'https://donsanx.me',
+  description,
+  areaServed: 'Paraguay',
+  serviceType: ['Diseño gráfico', 'Marketing digital', 'Desarrollo web', 'Automatización'],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="DonSanx" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/assets/donsanx.css?v=2" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="pointer-glow" aria-hidden="true"></div>
+    <Navbar />
+    <main id="contenido"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/animations';
+    </script>
+  </body>
+</html>

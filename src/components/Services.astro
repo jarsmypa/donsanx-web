@@ -1,0 +1,46 @@
+---
+const services = [
+  {
+    number: '01',
+    title: 'Identidad & diseño',
+    lead: 'Hago que tu marca deje de improvisar visualmente.',
+    items: ['Identidad visual', 'Dirección de arte', 'Campañas', 'Diseño UI/UX'],
+  },
+  {
+    number: '02',
+    title: 'Marketing & contenido',
+    lead: 'Convierto atención en una comunicación que mueve personas.',
+    items: ['Estrategia digital', 'Social media', 'Publicidad', 'Contenido audiovisual'],
+  },
+  {
+    number: '03',
+    title: 'Web & automatización',
+    lead: 'Construyo la parte digital para que la idea también funcione.',
+    items: ['Landing pages', 'Sitios a medida', 'Integraciones', 'Flujos automáticos'],
+  },
+];
+---
+
+<section id="servicios" class="section services-section">
+  <header class="section-heading light reveal">
+    <div>
+      <p class="kicker">02 · Cómo te ayudo</p>
+      <h2>Una cabeza.<br /><em>Varias disciplinas.</em></h2>
+    </div>
+    <p>No paso tu proyecto de escritorio en escritorio. Pienso la estrategia, diseño la experiencia y construyo la solución con una sola dirección.</p>
+  </header>
+
+  <div class="service-list">
+    {services.map((service) => (
+      <article class="service-row reveal" data-tilt>
+        <span class="service-number">{service.number}</span>
+        <div class="service-main">
+          <h3>{service.title}</h3>
+          <p>{service.lead}</p>
+        </div>
+        <ul>{service.items.map((item) => <li>{item}</li>)}</ul>
+        <span class="service-arrow" aria-hidden="true">↗</span>
+      </article>
+    ))}
+  </div>
+</section>

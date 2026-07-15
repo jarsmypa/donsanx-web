@@ -1,0 +1,26 @@
+---
+const steps = [
+  ['01', 'Entiendo', 'Primero aclaro el problema, el público y el objetivo comercial. Sin eso, lo bonito es decoración.'],
+  ['02', 'Doy dirección', 'Defino concepto, lenguaje visual, mensaje y recorrido. Todo empieza a hablar el mismo idioma.'],
+  ['03', 'Construyo', 'Diseño, desarrollo y conecto las piezas necesarias con foco en calidad, velocidad y conversión.'],
+  ['04', 'Ajusto', 'Mido, pruebo y pulo. El proyecto se entrega listo para operar, no para convertirse en otro pendiente.'],
+];
+---
+
+<section id="proceso" class="section process-section">
+  <div class="process-intro reveal">
+    <p class="kicker">03 · Método</p>
+    <h2>Menos vueltas.<br /><em>Más dirección.</em></h2>
+    <p>Trabajo cerca del negocio y lejos de la burocracia. Cada decisión debe mejorar la percepción, la experiencia o el resultado.</p>
+  </div>
+
+  <div class="process-steps">
+    {steps.map(([number, title, copy]) => (
+      <article class="process-step reveal">
+        <span>{number}</span>
+        <h3>{title}</h3>
+        <p>{copy}</p>
+      </article>
+    ))}
+  </div>
+</section>

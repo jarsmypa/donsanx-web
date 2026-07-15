@@ -1,0 +1,30 @@
+---
+import { projects } from '../data/portfolio';
+---
+
+<section id="trabajos" class="section work-section">
+  <header class="section-heading reveal">
+    <div>
+      <p class="kicker">01 · Trabajo seleccionado</p>
+      <h2>Prueba visual.<br /><em>Sin humo.</em></h2>
+    </div>
+    <p>Una selección de piezas y sistemas creados para marcas que necesitaban verse tan bien como trabajan.</p>
+  </header>
+
+  <div class="projects-grid">
+    {projects.map((project, index) => (
+      <article class:list={['project-card', `project-${index + 1}`, project.format]} style={`--project-accent:${project.accent}`} data-project>
+        <div class="project-media" data-parallax>
+          <img src={project.image} alt={`Trabajo de ${project.title}: ${project.category}`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+          <div class="image-curtain" aria-hidden="true"></div>
+          <span class="project-index">0{index + 1}</span>
+        </div>
+        <div class="project-info">
+          <h3>{project.title}</h3>
+          <p>{project.category}</p>
+          <span aria-hidden="true">↗</span>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<header class="site-header" data-header>
+  <a class="brand" href="/" aria-label="DonSanx — Inicio">
+    <img src="/assets/logo-white.svg" alt="" width="38" height="38" />
+    <span>DonSanx</span>
+  </a>
+
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+    <span class="sr-only">Abrir menú</span>
+    <span></span><span></span>
+  </button>
+
+  <nav id="main-nav" class="main-nav" aria-label="Navegación principal" data-menu>
+    <a href="/#trabajos">Trabajos</a>
+    <a href="/#servicios">Servicios</a>
+    <a href="/#proceso">Proceso</a>
+    <a href="/about">Sobre mí</a>
+  </nav>
+
+  <a class="header-cta magnetic" href="https://wa.me/595994899016?text=Hola%20DonSanx%2C%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noreferrer">
+    Hablemos <span aria-hidden="true">↗</span>
+  </a>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const header = document.querySelector<HTMLElement>('[data-header]');
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('is-open', !open);
+    document.body.classList.toggle('menu-open', !open);
+  });
+
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('is-open');
+    document.body.classList.remove('menu-open');
+  }));
+
+  let previousY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const currentY = window.scrollY;
+    header?.classList.toggle('is-scrolled', currentY > 20);
+    header?.classList.toggle('is-hidden', currentY > previousY && currentY > 160);
+    previousY = currentY;
+  }, { passive: true });
+</script>
