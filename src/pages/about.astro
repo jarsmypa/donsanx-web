@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout
+  title="Sobre mí — DonSanx"
+  description="Soy DonSanx: diseñador, publicista y desarrollador. Combino estrategia, creatividad y tecnología para resolver marcas y negocios."
+  canonical="/about"
+>
+  <section class="about-hero">
+    <p class="eyebrow reveal"><span></span> Sobre mí</p>
+    <h1 class="about-title">
+      <span class="hero-line"><span>CREATIVO POR</span></span>
+      <span class="hero-line hero-accent"><span>OFICIO.</span></span>
+      <span class="hero-line"><span>TÉCNICO POR</span></span>
+      <span class="hero-line hero-accent"><span>OBSESIÓN.</span></span>
+    </h1>
+    <div class="about-lead reveal">
+      <p>Soy DonSanx. Diseño, pienso campañas, desarrollo webs y automatizo procesos.</p>
+      <p>No elegí una sola disciplina porque los problemas reales rara vez vienen ordenados por departamento.</p>
+    </div>
+  </section>
+
+  <section class="about-manifesto section">
+    <p class="kicker reveal">Mi enfoque</p>
+    <div class="manifesto-grid">
+      <h2 class="reveal">Hago que la forma, el mensaje y la tecnología trabajen <em>juntos.</em></h2>
+      <div class="manifesto-copy reveal">
+        <p>Una identidad sin estrategia se queda linda. Una campaña sin diseño se pierde. Una web sin claridad no convierte. Por eso trabajo conectando esas piezas desde el principio.</p>
+        <p>Me involucro en cada proyecto con criterio de negocio, atención al detalle y suficiente inconformismo como para no entregar “más de lo mismo”.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="principles section">
+    <article class="reveal"><span>01</span><h2>Claridad antes que ruido.</h2><p>Si una idea necesita demasiadas explicaciones, todavía no está lista.</p></article>
+    <article class="reveal"><span>02</span><h2>Función antes que adorno.</h2><p>Cada detalle visual debe ayudar a entender, recordar o actuar.</p></article>
+    <article class="reveal"><span>03</span><h2>Sistema antes que parche.</h2><p>Construyo soluciones que se puedan sostener y hacer crecer.</p></article>
+  </section>
+
+  <Contact />
+</Layout>
